@@ -1,0 +1,186 @@
+/*
+ * Katman sırası:
+ *   theme → base (Tailwind preflight) → components → utilities (Tailwind, !important)
+ *   → bootstrap (Modal, Offcanvas bileşenleri) → app (proje geneli stiller)
+ * Tailwind sınıfları her zaman kazanır; Bootstrap'in yardımcı sınıflarıyla çakışma olmaz.
+ */
+@layer theme, base, components, utilities, bootstrap, app;
+
+@import 'tailwindcss' important;
+@import 'bootstrap/dist/css/bootstrap.min.css' layer(bootstrap);
+
+/* ── Tasarım belirteçleri (renk, yazı tipi, animasyon) — tek merkez ── */
+@theme {
+  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Anton', 'Impact', 'Arial Narrow', sans-serif;
+
+  /* Logo renkleri: zemin #0e100e, yeşil #68b034 */
+  --color-ink: #0a0c0a;
+  --color-night: #0f130e;
+  --color-forest-950: #0d1609;
+  --color-forest-900: #12210d;
+  --color-forest-800: #182e11;
+  --color-forest-700: #213f17;
+  --color-forest-600: #2e5720;
+  --color-brand-deep: #4a8a24;
+  --color-brand: #68b034;
+  --color-brand-bright: #8fd45a;
+  --color-chalk: #f0f5ea;
+  --color-mist: #aab9a2;
+  --color-moss: #77896e;
+
+  --animate-marquee: marquee 32s linear infinite;
+  --animate-orbit: orbit 5s linear infinite;
+  --animate-rise: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pop: pop 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+
+  @keyframes marquee {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes orbit {
+    to { stroke-dashoffset: -100; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+}
+
+/* ── Özel yardımcılar ── */
+@utility text-stroke {
+  color: transparent;
+  -webkit-text-stroke: 2px var(--color-brand);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility leader {
+  flex: 1 1 auto;
+  min-width: 1.25rem;
+  height: 0;
+  margin-inline: 0.5rem;
+  border-bottom: 2px dotted var(--leader-color, color-mix(in oklab, var(--color-brand) 45%, transparent));
+  transform: translateY(-0.3em);
+}
+
+/* ── Proje geneli stiller ── */
+@layer app {
+  :root,
+  [data-bs-theme='dark'] {
+    color-scheme: dark;
+    --bs-body-bg: var(--color-ink);
+    --bs-body-color: var(--color-chalk);
+    --bs-body-font-family: var(--font-sans);
+    --bs-emphasis-color: var(--color-chalk);
+    --bs-border-color: var(--color-forest-700);
+    --bs-secondary-color: var(--color-mist);
+    --bs-link-color-rgb: 143, 212, 90;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    min-height: 100dvh;
+    background:
+      radial-gradient(90rem 40rem at 50% -12rem, rgb(104 176 52 / 0.16), transparent 60%),
+      radial-gradient(40rem 30rem at 110% 40%, rgb(104 176 52 / 0.06), transparent 70%),
+      var(--color-ink);
+    background-attachment: fixed;
+    font-feature-settings: 'tnum' 0;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Bootstrap reboot tipografisini nötrle — tipografi Tailwind'den gelir */
+  h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    color: inherit;
+  }
+  p, ul, ol, figure, dl, dd { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; text-decoration: inherit; }
+
+  ::selection {
+    background: var(--color-brand);
+    color: var(--color-ink);
+  }
+
+  /* Bölüm başlıkları sabit üst barın altında kalmasın */
+  [data-section] {
+    scroll-margin-top: 8.5rem;
+  }
+  @media (min-width: 64rem) {
+    [data-section] { scroll-margin-top: 6.5rem; }
+  }
+
+  /* ── Bootstrap Modal & Offcanvas teması ── */
+  .modal {
+    --bs-modal-bg: var(--color-night);
+    --bs-modal-border-color: var(--color-forest-700);
+    --bs-modal-border-radius: 1.75rem;
+    --bs-modal-inner-border-radius: 1.75rem;
+    --bs-modal-color: var(--color-chalk);
+    --bs-modal-width: 32rem;
+  }
+  .modal-backdrop,
+  .offcanvas-backdrop {
+    --bs-backdrop-bg: #000;
+    --bs-backdrop-opacity: 0.72;
+  }
+  .offcanvas {
+    --bs-offcanvas-bg: var(--color-night);
+    --bs-offcanvas-color: var(--color-chalk);
+    --bs-offcanvas-border-color: var(--color-forest-700);
+    --bs-offcanvas-width: 26rem;
+    --bs-offcanvas-height: min(80dvh, 44rem);
+  }
+  .offcanvas.offcanvas-bottom {
+    border-top-left-radius: 1.75rem;
+    border-top-right-radius: 1.75rem;
+  }
+
+  /* Ürün detayı: mobilde alttan açılan kart */
+  @media (max-width: 575.98px) {
+    .modal-dialog.item-sheet {
+      margin: 0;
+      min-height: 100%;
+      align-items: flex-end;
+    }
+    .modal-dialog.item-sheet .modal-content {
+      border-bottom: 0;
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .modal.fade .modal-dialog.item-sheet {
+      transform: translateY(56px);
+    }
+    .modal.show .modal-dialog.item-sheet {
+      transform: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

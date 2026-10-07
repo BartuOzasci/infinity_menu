@@ -1,0 +1,18 @@
+# Bağımlılıklar ve build çıktısı
+node_modules/
+dist/
+
+# Loglar
+*.log
+npm-debug.log*
+
+# Ortam / editör
+*.local
+.env
+.env.*
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.claude/settings.local.json
