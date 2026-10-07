@@ -12,7 +12,7 @@ export const DEFAULT_LANGUAGE = 'tr';
 export const translations = {
   tr: {
     'lang.label': 'Dil seçimi',
-    'hero.title': 'Menü',
+    'hero.title': 'Menu',
     'hero.cta': 'Menüye göz at',
     'hero.stats': (categories, items) => `${categories} kategori · ${items} ürün`,
     'nav.title': 'Kategoriler',
