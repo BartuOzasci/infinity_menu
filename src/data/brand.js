@@ -5,10 +5,12 @@
 export const brand = {
   name: 'Infinity',
   nameAccent: 'Gym',
+  barName: 'Vitamin Stop',
+  fullName: 'Infinity Gym – Vitamin Stop',
   logo: '/logo.webp',
   currency: '₺',
   slogan: { tr: '#HEPDAHAFAZLASI', en: '#ALWAYSMORE' },
-  eyebrow: 'Infinity Gym · Fuel Bar',
+  eyebrow: 'Infinity Gym – Vitamin Stop',
   tagline: {
     tr: 'Antrenmandan önce enerji, sonra toparlanma. Hepsi tek barda.',
     en: 'Energy before training, recovery after. All at one bar.',

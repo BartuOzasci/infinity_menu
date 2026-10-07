@@ -1,4 +1,5 @@
 import { useTray } from '../../context/TrayContext';
+import { brand } from '../../data/brand';
 import { useScrolledPast } from '../../hooks/useScrollPosition';
 import { useLanguage } from '../../i18n/LanguageContext';
 import { BrandMark } from '../common/BrandMark';
@@ -16,7 +17,7 @@ export const Header = () => {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#top" aria-label="Infinity Gym" className="rounded-xl focus-visible:outline-2 focus-visible:outline-brand-bright">
+        <a href="#top" aria-label={brand.fullName} className="rounded-xl focus-visible:outline-2 focus-visible:outline-brand-bright">
           <BrandMark />
         </a>
 

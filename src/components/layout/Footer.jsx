@@ -17,7 +17,7 @@ export const Footer = () => {
 
         <p className="font-display text-lg uppercase tracking-[0.5em] text-brand">{tx(brand.slogan)}</p>
 
-        <p className="text-xs text-moss">© {new Date().getFullYear()} Infinity Gym</p>
+        <p className="text-xs text-moss">© {new Date().getFullYear()} {brand.fullName}</p>
       </div>
     </footer>
   );

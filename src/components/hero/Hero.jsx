@@ -19,7 +19,7 @@ export const Hero = ({ categoryCount, itemCount, menuAnchor }) => {
           <span aria-hidden="true" className="absolute inset-0 -z-10 rounded-[1.75rem] bg-brand opacity-30 blur-2xl" />
           <img
             src={brand.logo}
-            alt="Infinity Gym"
+            alt={brand.fullName}
             width="112"
             height="112"
             className="size-20 rounded-[1.5rem] ring-1 ring-forest-600 sm:size-28 sm:rounded-[1.75rem]"

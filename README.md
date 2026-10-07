@@ -1,6 +1,6 @@
-# Infinity Gym · Menü
+# Infinity Gym – Vitamin Stop · Menü
 
-Spor salonu kafesi için TR / EN dijital (QR) menü — React 19 + Vite, Tailwind CSS v4, Bootstrap 5 (react-bootstrap), Bootstrap Icons.
+Infinity Gym bünyesindeki Vitamin Stop bar için TR / EN dijital (QR) menü — React 19 + Vite, Tailwind CSS v4, Bootstrap 5 (react-bootstrap), Bootstrap Icons.
 
 ## Çalıştırma
 
