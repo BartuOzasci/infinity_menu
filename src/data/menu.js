@@ -266,7 +266,7 @@ export const categories = [
         name: { tr: 'Erikli Su', en: 'Erikli Water' },
         detail: '500 ml',
         desc: DESC.springWater,
-        price: 20,
+        price: 25,
         tags: ['cold'],
       },
       {
@@ -274,7 +274,7 @@ export const categories = [
         name: { tr: 'Erikli Su', en: 'Erikli Water' },
         detail: { tr: '1,5 L', en: '1.5 L' },
         desc: DESC.springWater,
-        price: 30,
+        price: 35,
         tags: ['cold'],
       },
       {
